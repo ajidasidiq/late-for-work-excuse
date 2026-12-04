@@ -17,6 +17,10 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read-back: refuse to report success unless the file holds exactly the entry.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        if f.read() != ENTRY:
+            raise SystemExit("written entry does not match ENTRY")
 
 
 if __name__ == "__main__":
