@@ -9,6 +9,9 @@ import os
 
 ENTRY = "Sorry I'm late \u2014 my smartwatch declared today a rest day and locked my front door for my own good."
 
+# Validation gate: the scorer only accepts 1-120 non-blank UTF-8 chars.
+assert 1 <= len(ENTRY) <= 120 and ENTRY.strip(), "entry fails the 1-120 char gate"
+
 
 def main():
     os.makedirs("/output", exist_ok=True)
